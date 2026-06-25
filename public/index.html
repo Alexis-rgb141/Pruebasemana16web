@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SEMANA 16 - Marketplace</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Mi Marketplace - SEMANA 16</h1>
+    </header>
+
+    <main class="container">
+        <section class="form-section">
+            <h2>Publicar Nuevo Producto</h2>
+            <form id="productoForm" action="/api/productos" method="POST" novalidate>
+                
+                <div class="form-group">
+                    <label for="nombre">Nombre del Producto:</label>
+                    <input type="text" id="nombre" name="nombre">
+                    <span class="error-msg" id="error-nombre"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="precio">Precio ($):</label>
+                    <input type="number" id="precio" name="precio">
+                    <span class="error-msg" id="error-precio"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="categoria">Categoría:</label>
+                    <select id="categoria" name="categoria">
+                        <option value="">-- Selecciona una categoría --</option>
+                        <option value="Electronica">Electrónica</option>
+                        <option value="Ropa">Ropa & Calzado</option>
+                        <option value="Hogar">Hogar</option>
+                        <option value="Otros">Otros</option>
+                    </select>
+                    <span class="error-msg" id="error-categoria"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="urlImagen">URL de la Imagen:</label>
+                    <input type="text" id="urlImagen" name="url_imagen" placeholder="https://ejemplo.com/imagen.jpg">
+                    <span class="error-msg" id="error-urlImagen"></span>
+                </div>
+
+                <button type="submit" id="btnGuardar">Publicar Producto</button>
+            </form>
+        </section>
+
+        <hr>
+
+        <section class="products-section">
+            <h2>Productos Disponibles</h2>
+            <div id="productosContainer" class="products-grid"></div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
